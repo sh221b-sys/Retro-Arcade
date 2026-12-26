@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artillery 80 — Projectile Campaign</title>
+<link rel="stylesheet" href="css/game.css">
+<style>.arcade-home{display:inline-block;margin:0 0 12px;color:#a9dddd;font:600 13px/1.5 system-ui,sans-serif;text-decoration:none}.arcade-home:hover{text-decoration:underline}.arcade-home:focus-visible{outline:2px solid #a9dddd;outline-offset:4px}</style>
+</head>
+<body>
+<main class="game">
+<nav aria-label="Arcade navigation"><a class="arcade-home" href="../">← Back to arcade</a></nav>
+<header class="masthead">
+  <div><div class="edition"><span class="star">✦</span> SYNTHWAVE · 15-LEVEL CAMPAIGN</div><h1>ARTILLERY <span>80</span></h1><p>Human vs. computer · First to 3 hits</p></div>
+  <div class="header-actions"><button id="music" class="toggle" aria-pressed="true">♫ Music on</button><button id="sound" class="toggle" aria-pressed="true">◖)) Effects on</button><button id="new-game" class="secondary">Restart match</button><button id="new-campaign" class="secondary">New campaign</button></div>
+</header>
+<section class="level-picker" aria-label="Choose a level">
+  <div><span class="label" id="mode-label">CAMPAIGN</span><p id="mode-hint">Play from level 1 to earn a high score.</p></div>
+  <div class="level-actions"><label for="level-select">Practice level</label><select id="level-select" aria-label="Practice level"></select><button id="play-level" class="secondary">Play level</button></div>
+</section>
+<section class="arcade-stats" aria-label="Arcade scores">
+  <div><span class="label" id="score-label">CAMPAIGN SCORE</span><strong id="arcade-score">00000</strong></div>
+  <div><span class="label" id="best-label">HIGH SCORE</span><strong id="high-score">00000</strong></div>
+  <div><span class="label">LEVEL ACCURACY</span><strong id="accuracy">—</strong></div>
+  <div><span class="label">LEVEL EVASION</span><strong id="evasion">—</strong></div>
+</section>
+<section class="hud" aria-label="Match information">
+  <div class="scoreboard"><span class="label blue">PLAYER 1</span><div id="human-dots" class="dots" aria-label="Player hits"></div><strong><span id="human-score">0</span> / 3</strong></div>
+  <div class="stage"><span class="label">LEVEL <span id="level">01</span> / <span id="max-level">15</span> · <span id="difficulty">EASY</span></span><strong id="gravity">190 <small>px/s²</small></strong><span class="label" id="gravity-label">GRAVITY · 9.81 m/s²</span><span id="level-feature" class="feature">EARTH · 1 g</span><span class="feature">SEPARATION <span id="separation">744 px</span></span></div>
+  <div class="scoreboard right"><span class="label red">PLAYER 2</span><div id="bot-dots" class="dots" aria-label="Computer hits"></div><strong><span id="bot-score">0</span> / 3</strong></div>
+</section>
+<div class="battle-wrap"><canvas id="battlefield" width="900" height="420" aria-label="Artillery battlefield"></canvas><div id="result" class="result" hidden><div class="result-card"><div id="result-heading"></div><p id="result-detail"></p><button id="continue" class="primary">Next battle →</button></div></div></div>
+<div id="status" class="status" role="status">Your turn — adjust your aim and fire.</div>
+<section class="controls">
+  <article class="panel active" id="human-panel">
+    <div class="panel-heading"><h2><span class="indicator"></span> You</h2><span class="turn-tag" id="human-turn">YOUR TURN</span></div>
+    <div class="readout"><span>Barrel angle</span><strong id="human-angle">45°</strong></div>
+    <div class="button-row"><button data-angle="-5">−5°</button><button data-angle="-1">−1°</button><button data-angle="1">+1°</button><button data-angle="5">+5°</button></div>
+    <div class="readout"><span>Muzzle velocity</span><strong><span id="human-velocity">230</span> <small>px/s</small></strong></div>
+    <div class="button-row"><button data-velocity="-10">−10</button><button data-velocity="10">+10</button></div>
+    <div class="readout"><span>Tank position</span><strong><span id="human-position">78</span> <small>px</small></strong></div>
+    <div class="readout"><span>Travel zone</span><strong>25% <small>225 px</small></strong></div>
+    <div class="button-row" id="ground-move"><button data-move="-1">◀ Backward <kbd>A</kbd></button><button data-move="1">Forward ▶ <kbd>D</kbd></button></div>
+    <button id="fire" class="primary fire">FIRE! <kbd>SPACE</kbd></button>
+  </article>
+  <article class="panel" id="bot-panel">
+    <div class="panel-heading"><h2><span class="indicator"></span> Computer</h2><span class="turn-tag" id="bot-turn">STANDBY</span></div>
+    <div class="readout"><span>Barrel angle</span><strong id="bot-angle">45°</strong></div>
+    <div class="readout"><span>Muzzle velocity</span><strong><span id="bot-velocity">230</span> <small>px/s</small></strong></div>
+    <div class="readout"><span>Tank position</span><strong><span id="bot-position">822</span> <small>px</small></strong></div>
+    <div class="readout"><span>Travel zone</span><strong>25% <small>225 px</small></strong></div>
+    <div class="bot-look"><canvas id="bot-preview" width="128" height="88" aria-label="Computer tank appearance"></canvas><div><span class="label">RANDOM OUTFIT</span><strong id="bot-skin"></strong><span class="muted">New look each battle</span></div></div>
+  </article>
+</section>
+<section class="garage">
+  <div class="garage-heading"><div><h2>Customize your tank</h2><p>Choose a look. Decorations are cosmetic.</p></div><label class="paint">Tank color <input id="tank-color" type="color" value="#479baf"></label></div>
+  <div id="skins" class="skins" aria-label="Tank decorations"></div>
+</section>
+<footer><span id="music-label">♫ Original synthwave soundtrack · starts on first click</span><span><kbd>←</kbd> <kbd>→</kbd> Aim &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> Velocity &nbsp; <kbd>A</kbd> <kbd>D</kbd> Move &nbsp; <kbd>SPACE</kbd> Fire</span><span>360° aim · fixed 25% travel zone per tank</span></footer>
+</main>
+<script src="js/terrain.js"></script><script src="js/physics.js"></script><script src="js/ai.js"></script><script src="js/graphics.js"></script><script src="js/game.js"></script>
+</body>
+</html>

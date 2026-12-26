@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a1d">
+<title>PRECISION 80 — Field Competition</title>
+<style>
+:root{color-scheme:dark;--ink:#e3e6d3;--muted:#9aa99c;--panel:#172328;--edge:#34484a;--lime:#d9ea9d;--gold:#f1bb69;--dark:#0b1316;font-family:ui-monospace,"Liberation Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#101a1d;color:var(--ink);min-height:100vh}button,select,input{font:inherit}[hidden]{display:none!important}button,select{border:1px solid #435758;background:#223239;color:var(--ink);border-radius:4px;min-height:38px;padding:8px 12px;font-size:13px}button{cursor:pointer;touch-action:manipulation}button:hover:not(:disabled){background:#354943;border-color:#c1d292}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.36;cursor:default}button.primary{background:var(--lime);color:#1a241c;font-weight:900;border-color:var(--lime)}button.primary:hover:not(:disabled){background:#f2ffbe}button.active{color:var(--lime);border-color:var(--lime);background:#2e3d2b}.page{max-width:1280px;margin:auto;padding:22px clamp(12px,3vw,32px) 32px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.logo{font-size:clamp(22px,3.5vw,34px);font-weight:900;letter-spacing:-1.8px;line-height:1}.logo span{color:var(--gold)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:6px}.top-actions{display:flex;gap:8px;align-items:center}.top-actions button{white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:14px;align-items:start}.card{background:var(--panel);border:1px solid var(--edge);border-radius:6px;overflow:hidden}.viewbar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:10px;flex-wrap:wrap}.viewbar .group{display:flex;gap:4px}.viewbar button{padding:7px 10px;min-height:34px}.range-name{font-weight:700;color:var(--lime);font-size:12px;white-space:nowrap}.screen{position:relative;background:#071014;border-block:1px solid var(--edge);overflow:hidden}canvas#world{width:100%;height:auto;display:block;image-rendering:pixelated;aspect-ratio:2/1}.zoomrow{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 12px;min-height:50px}.zoom-controls{display:flex;align-items:center;gap:8px}.zoom-controls button{min-height:30px;padding:4px 10px}.tiny{color:var(--muted);font-size:11px}.tiny.miss-feedback{color:var(--gold);font-size:12px;font-weight:700;line-height:1.4}.status{padding:12px;border-top:1px solid var(--edge);font-size:12px;line-height:1.55;color:var(--lime);min-height:46px}.last-shot{border-top:1px solid var(--edge);background:#24352e;padding:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.last-shot strong{color:var(--lime);font-size:15px;line-height:1.45}.last-shot .label{min-width:76px}.last-shot.is-miss{background:#3d2c23;border-top:2px solid var(--gold);border-left:4px solid var(--gold)}.last-shot.is-miss strong{color:#ffdba3}.controls{margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.dial,.action-panel{padding:12px}.label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase}.value{font-size:26px;font-weight:900;color:var(--lime);margin:6px 0 10px;letter-spacing:-1px;font-variant-numeric:tabular-nums}.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.stepper button{padding:7px 2px}.slider{width:100%;accent-color:var(--lime);margin:10px 0 0}.action-panel{display:flex;flex-direction:column;gap:8px}.action-panel button{width:100%;min-height:42px}.smalltext{font-size:11px;color:var(--muted);line-height:1.5}.side{display:grid;gap:12px}.side .card{padding:14px}.heading{font-weight:900;font-size:13px;letter-spacing:.8px;margin:0 0 12px;color:var(--ink)}.score-num{font-size:42px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-2px}.score-num small{font-size:15px;letter-spacing:0;color:var(--muted)}.shot-dots{display:flex;gap:5px;margin:14px 0}.shot-dot{height:29px;flex:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:3px;color:var(--muted);font-weight:700;font-size:12px}.shot-dot.recorded{border-color:#a6b674;color:var(--lime);background:#3b4b32}.facts{display:grid;gap:9px;font-size:12px}.fact{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:1px solid #2c3f40;padding-bottom:7px}.fact:last-child{border-bottom:0;padding-bottom:0}.fact span:first-child{color:var(--muted)}.fact b{text-align:right;font-weight:600}.history{list-style:none;padding:0;margin:0;max-height:218px;overflow:auto}.history li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #2d4041;padding:8px 0;line-height:1.35;font-size:11px}.history li:first-child{border-top:0}.history strong{color:var(--gold);white-space:nowrap}.audio-row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;margin-top:8px}.audio-row input{width:100px;accent-color:var(--lime)}.foot{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.trajectory{display:none;margin-top:14px;padding:12px}.trajectory.show{display:block}.trajectory canvas{width:100%;height:100px;display:block;image-rendering:pixelated;background:#101b1d;border:1px solid var(--edge);margin-top:8px}dialog{width:min(500px,calc(100vw - 28px));color:var(--ink);background:#18282c;border:1px solid #748978;border-radius:7px;padding:22px;box-shadow:0 18px 80px #000b}dialog::backdrop{background:#071014a8;backdrop-filter:blur(3px)}dialog h2{font-size:23px;letter-spacing:-.6px;margin:0 0 6px;color:var(--lime)}dialog p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 18px}dialog label{font-size:11px;color:var(--muted);display:block;margin:14px 0 6px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase}dialog select{width:100%;min-height:44px;font-size:13px}.rifle-preview{margin-top:10px;border:1px solid var(--edge);border-radius:4px;overflow:hidden;background:#101c20}.rifle-preview canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.rifle-preview-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px}.rifle-preview-info button{padding:6px 8px;white-space:nowrap;min-height:32px;font-size:11px}dialog .summary{margin:15px 0;padding:12px;background:#101d20;border:1px solid var(--edge);font-size:12px;line-height:1.6;color:var(--ink)}dialog .buttons{display:flex;gap:8px;margin-top:19px}dialog .buttons .primary{flex:1}.result-total{font-size:56px;font-weight:900;color:var(--gold);margin:12px 0}.access{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:860px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .card:last-child{grid-column:1/-1}}@media(max-width:540px){.page{padding:12px 8px 18px}.top-actions button{font-size:10px;padding:6px 8px}.viewbar button{font-size:10px;padding:6px}.controls{grid-template-columns:1fr 1fr;gap:6px}.action-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.action-panel .label,.action-panel .smalltext{grid-column:1/-1}.side{gap:6px}.side .card{padding:10px}.value{font-size:22px}.zoomrow{font-size:10px}.fact{font-size:10px}.stepper button{font-size:11px}.masthead{margin-bottom:10px}.sub{font-size:9px;letter-spacing:1px}}
+</style>
+<style>.arcade-home{display:inline-block;margin:0 0 12px;color:#a9dddd;font:600 13px/1.5 system-ui,sans-serif;text-decoration:none}.arcade-home:hover{text-decoration:underline}.arcade-home:focus-visible{outline:2px solid #a9dddd;outline-offset:4px}</style>
+</head>
+<body><noscript><div style="padding:16px;background:#70332b;color:#fff;font:16px sans-serif">This game requires JavaScript. Download the HTML file and open it directly in Firefox or another browser.</div></noscript>
+<main class="page">
+<nav aria-label="Arcade navigation"><a class="arcade-home" href="../">← Back to arcade</a></nav>
+<header class="masthead"><div><div class="logo">PRECISION <span>80</span></div><div class="sub">FIELD COMPETITION · V1.2</div></div><div class="top-actions"><button id="mute" aria-pressed="false">Sound: ON</button><button id="setupBtn">New round</button></div></header>
+<div class="layout"><section>
+<div class="card">
+<div class="viewbar"><div class="group" aria-label="Viewing mode"><button id="normal" class="active">1 · Field</button><button id="binos">2 · Binoculars</button><button id="aim">3 · Aim</button></div><div class="range-name" id="rangeName">PRACTICE · 300 YD</div></div>
+<div class="screen"><canvas id="world" width="640" height="320" aria-label="First-person pixel-art shooting range, with distant circular target and wind indicator"></canvas></div>
+<div class="zoomrow"><div id="viewHint" class="tiny">Observe the range and windsock.</div><div class="zoom-controls"><button id="nv" hidden aria-pressed="false">NV OFF</button><button id="zoomDown" aria-label="Decrease binocular magnification" disabled>−</button><b id="zoomLabel">1×</b><button id="zoomUp" aria-label="Increase binocular magnification" disabled>+</button></div></div>
+<div id="status" class="status" role="status" aria-live="polite">Select a course and rifle to begin.</div><div id="lastShotPanel" class="last-shot" hidden><span id="lastShotNumber" class="label">LAST SHOT</span><strong id="lastShotText"></strong></div>
+</div>
+<div class="controls">
+<div class="card dial"><div class="label">Azimuth dial</div><div id="azRead" class="value">+0.0°</div><div class="stepper"><button data-d="az" data-step="-1">−1</button><button data-d="az" data-step="-.1">−.1</button><button data-d="az" data-step=".1">+.1</button><button data-d="az" data-step="1">+1</button></div><input id="azInput" type="range" class="slider" min="-12" max="12" step=".1" value="0" aria-label="Game azimuth dial"></div>
+<div class="card dial"><div class="label">Elevation dial</div><div id="elRead" class="value">+0.0°</div><div class="stepper"><button data-d="el" data-step="-1">−1</button><button data-d="el" data-step="-.1">−.1</button><button data-d="el" data-step=".1">+.1</button><button data-d="el" data-step="1">+1</button></div><input id="elInput" type="range" class="slider" min="-8" max="24" step=".1" value="0" aria-label="Game elevation dial"></div>
+<div class="card action-panel"><div class="label">Bolt action</div><button id="fireBtn" class="primary">FIRE &nbsp;[SPACE]</button><button id="boltBtn">Cycle bolt &nbsp;[R]</button><div class="smalltext" id="chamber">Chamber ready</div></div>
+</div>
+<section class="card trajectory" id="trajectory"><div class="heading">Practice flight trace <span class="tiny">· virtual coordinates</span></div><canvas id="trace" width="600" height="110" aria-label="Side-view schematic trajectory of most recent practice shot"></canvas></section>
+<div class="foot">Keys: 1/2/3 views · arrow keys adjust game dials · +/− binocular zoom · Space fire · R cycle bolt. The simulation uses fictional game-space distances, launch properties and dial settings; it is not a real-world ballistic calculator.</div>
+</section>
+<aside class="side">
+<section class="card"><h2 class="heading">SCORECARD</h2><div id="score" class="score-num">0 <small>/ ∞</small></div><div class="shot-dots" id="shotDots"></div><div class="smalltext" id="shotCount">Practice · unlimited shots</div><button id="resetPractice" style="width:100%;margin-top:12px">Reset practice target</button><label id="traceToggle" class="smalltext" style="display:block;margin-top:10px"><input type="checkbox" id="showTrace"> Show flight trace</label></section>
+<section class="card"><h2 class="heading">RANGE CONDITIONS</h2><div class="facts"><div class="fact"><span>Course distance</span><b id="distance">300 yd</b></div><div class="fact"><span>Rifle style</span><b id="rifleFact">.308 bolt</b></div><div class="fact"><span>Weather</span><b id="weatherFact">Clear</b></div><div class="fact"><span>Game wind est.</span><b id="windFact">Calm</b></div></div></section>
+<section class="card"><h2 class="heading">SHOT HISTORY</h2><ol id="history" class="history"><li class="tiny">No shots yet.</li></ol></section>
+<section class="card"><h2 class="heading">SOUND</h2><label class="audio-row">Effects <input id="sfxVolume" type="range" min="0" max="100" value="80"></label><label class="audio-row">Environment <input id="ambVolume" type="range" min="0" max="100" value="50"></label><button id="testSound" style="width:100%;margin-top:12px">Test sound</button><p id="audioStatus" class="smalltext" role="status" style="margin:8px 0 0">Audio starts after you interact with the game.</p><p class="smalltext" style="margin:8px 0 0">Weather ambience and mechanical effects. No bird calls or music.</p></section>
+</aside></div>
+</main>
+<dialog id="setup" aria-labelledby="setupTitle"><div id="setupForm"><a class="arcade-home" href="../">← Back to arcade</a><h2 id="setupTitle">Choose your course</h2><p>Settle in at the bench, choose a bolt-action competition rifle, and inspect the range before firing.</p><label for="levelSelect">Course</label><select id="levelSelect"></select><label for="rifleSelect">Rifle style</label><select id="rifleSelect"></select><div class="rifle-preview"><canvas id="riflePreview" width="336" height="84" aria-label="Pixel-art preview of selected competition rifle"></canvas><div class="rifle-preview-info"><span id="rifleTraits" class="smalltext"></span><button type="button" id="previewSound">Preview sound</button></div></div><div class="summary" id="courseSummary"></div><p id="setupError" role="alert" style="color:#ffc6a5;margin:10px 0" hidden></p><div class="buttons"><button type="button" id="cancelSetup">Cancel</button><button type="button" id="startRoundBtn" class="primary">Start round →</button></div></div></dialog>
+<dialog id="results"><h2 id="resultHeading">Round complete</h2><div id="resultScore" class="result-total"></div><p id="resultText"></p><div class="buttons"><button id="inspectResult">Inspect target</button><button id="retryResult">Retry course</button><button id="nextResult" class="primary">Next course →</button></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cv=$("world"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height,TAU=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),rad=d=>d*Math.PI/180;
+const courses=[
+["Practice",300,"Clear","calm",0,0,0],["01 · Meadow",300,"Clear","calm",0,0,0],["02 · Open field",300,"Light wind","light",1,0,0],["03 · Rolling pasture",300,"Steady wind","steady",2,0,0],["04 · Hill country",300,"Variable wind","variable",3,0,0],["05 · Windy valley",300,"Gusting wind","gust",4,0,0],
+["06 · High plains",1000,"Clear","calm",0,0,1],["07 · Dry grassland",1000,"Light wind","light",1,0,1],["08 · Mesa",1000,"Steady wind","steady",2,0,1],["09 · Foothills",1000,"Variable wind","variable",3,0,1],["10 · Exposed ridge",1000,"Gusting wind","gust",4,0,1],
+["11 · Mountain basin",2500,"Clear","calm",0,0,2],["12 · Alpine slope",2500,"Variable wind","variable",3,0,2],["13 · Rainfront",2500,"Light rain","light rain",3,.35,2],["14 · Fog and rain",2500,"Heavy rain & fog","rain",4,.75,2],["15 · Thunderstorm",2500,"Thunderstorm","storm",5,1,2],["16 · Midnight challenge",2500,"Moonlit night","night",1,0,3]
+];
+const rifles=[{name:".223 bolt-action competition",short:".223 bolt",color:"#a27a47",speed:24.5,loss:.0024,voice:0,gameVariation:.17,stockLight:"#d9aa6d",stockDark:"#78522f",audioKey:"223",kick:5,recoilMs:180,boltMs:500,boltTravel:10,flashMs:78,flashSize:8,frontOffset:4,traits:"Light wood · sharp crack · light visual recoil"},{name:".308 bolt-action competition",short:".308 bolt",color:"#735340",speed:27.3,loss:.0019,voice:1,gameVariation:.14,stockLight:"#a5744b",stockDark:"#4c352a",audioKey:"308",kick:11,recoilMs:280,boltMs:620,boltTravel:15,flashMs:105,flashSize:12,frontOffset:0,traits:"Walnut stock · deeper report · moderate visual recoil"},{name:".50 bolt-action competition",short:".50 bolt",color:"#5b6865",speed:31,loss:.0016,voice:2,gameVariation:.12,stockLight:"#889795",stockDark:"#35464a",audioKey:"50",kick:20,recoilMs:430,boltMs:860,boltTravel:23,flashMs:145,flashSize:19,frontOffset:-8,traits:"Heavy dark chassis · booming report · strong visual recoil"}];
+let level=0,rifle=1,view="normal",zoom=1,binocularZoom=12,nightVision=false,az=0,el=0,shots=[],score=0,active=false,chamber=true,projectile=null,boltUntil=0,done=false,lastPath=[],seed=1,terrainSeed=42,windSign=1,windPhase=0,roundStart=0,flashUntil=0,impactUntil=0,lightningUntil=0,nextThunder=0,boltStart=0,recoilStart=0,viewBeforeSetup="normal";
+function course(){return courses[level]}
+function rnd(n){let t=Math.sin(n*127.1+terrainSeed*311.7)*43758.5453;return t-Math.floor(t)}
+function noise(n){return rnd(n*1.953)}
+function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
+function line(points,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(Math.round(p[0]),Math.round(p[1])):ctx.moveTo(Math.round(p[0]),Math.round(p[1])));ctx.stroke()}
+function poly(points,c){ctx.fillStyle=c;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(Math.round(p[0]),Math.round(p[1])):ctx.moveTo(Math.round(p[0]),Math.round(p[1])));ctx.closePath();ctx.fill()}
+function disk(x,y,r,c){if(r<=0)return;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+function windAt(t){const k=course()[4];if(!k)return 0;let base=windSign*(.7+k*.9);if(k>=3)base+=Math.sin(t*.46+windPhase)*k*.45;if(k>=4)base+=Math.sin(t*1.13+windPhase*2)*k*.4;return base}
+function windWord(t){let w=windAt(t),a=Math.abs(w);return a<.35?"Calm · 0–2 mph":(a<2?"2–5 mph":a<4?"5–10 mph":"10–15 mph")+" "+(w>0?"→":"←")}
+function virtualRange(){return [16,24,30,30][course()[6]]}
+function targetY(){return level===0?0:(Math.sin(level*2.13)*.32)}
+function targetRadius(){return [1.04,.87,.78,.78][course()[6]]}
+function gameNoise(){return clamp((Math.random()+Math.random()+Math.random()+Math.random()+Math.random()+Math.random()-3)*Math.SQRT2,-2.5,2.5)}
+function flightModel(a,e,now,liveShot=false){
+ // Deliberately fictional game-space: course labels are separate from simulation distances;
+ // dial settings, launcher parameters, wind forces and coordinates are game mechanics.
+ const r=rifles[rifle],zGoal=virtualRange(),spread=liveShot?r.gameVariation:0;
+ // Small, bounded variation in fictional game launch settings; no real rifle/load data.
+ const theta=rad(a+(liveShot?gameNoise()*spread:0)),phi=rad(e+(liveShot?gameNoise()*spread:0)),speed=r.speed*(1+(liveShot?gameNoise()*.004:0)),dt=.008,g=4.7,wind=windAt(now),points=[];
+ let x=0,y=0,z=0,vx=speed*Math.sin(theta)*Math.cos(phi),vy=speed*Math.sin(phi),vz=speed*Math.cos(theta)*Math.cos(phi),t=0;
+ while(z<zGoal&&t<7&&vz>.01){
+  const px=x,py=y,pz=z,pt=t;
+  const wx=wind*.95+(course()[4]>=3?Math.sin((now+t)*1.2+windPhase)*.2:0);
+  const ux=vx-wx,uy=vy,uz=vz,mag=Math.hypot(ux,uy,uz);
+  vx+=(-r.loss*mag*ux+wx*.12)*dt;vy+=(-g-r.loss*mag*uy)*dt;vz+=(-r.loss*mag*uz)*dt;
+  x+=vx*dt;y+=vy*dt;z+=vz*dt;t+=dt;
+  if(points.length===0||Math.floor(t/.04)>Math.floor(pt/.04))points.push({x,y,z,t});
+  if(z>=zGoal){const f=(zGoal-pz)/(z-pz);x=px+(x-px)*f;y=py+(y-py)*f;t=pt+dt*f;z=zGoal;break}
+ }
+ points.push({x,y,z,t});let dx=x,dy=y-targetY(),d=Math.hypot(dx,dy),radius=targetRadius(),s=z>=zGoal&&d<=radius?Math.max(1,10-Math.floor(d/radius*10)):0;
+ return {x:dx,y:dy,score:s,time:t,path:points,radius};
+}
+function setView(v){view=v;zoom=v==="binos"?binocularZoom:1;if(v==="binos")for(const s of shots)s.inspected=true;update()}
+function zoomChange(n){if(view!=="binos")return;zoom=clamp(zoom+n*4,4,40);binocularZoom=zoom;update()}
+function setDial(d,x){if(!active||done||projectile||boltUntil>performance.now())return;const v=Math.round(clamp(x,d==="az"?-12:-8,d==="az"?12:24)*10)/10;if(d==="az")az=v;else el=v;update()}
+function direction(x,y){if(Math.hypot(x,y)<.07)return"Center";return [Math.abs(y)>.12?(y>0?"High":"Low"):"",Math.abs(x)>.12?(x>0?"right":"left"):""].filter(Boolean).join(" ")||"Near center"}
+// Qualitative feedback in fictional target-paper units only; no real-world corrections.
+function missDescription(x,y){
+ const half=targetRadius()*1.06,dx=Math.abs(x)/half,dy=Math.abs(y)/half,magnitude=Math.max(dx,dy);
+ const severity=magnitude<1.42?"slight":magnitude<2.5?"moderate":"large";
+ const vertical=dy>=.20?(y>0?"high":"low"):"",horizontal=dx>=.20?(x>0?"right":"left"):"";
+ let phrase="";
+ if(vertical){
+  phrase=(severity==="slight"?"slightly ":severity==="large"?"very ":"")+vertical+(horizontal?" and to the "+horizontal:"");
+ }else if(horizontal){
+  phrase=(severity==="slight"?"slightly ":severity==="large"?"very far ":"")+"to the "+horizontal;
+ }else phrase="outside the paper";
+ return "Missed paper: "+phrase;
+}
+function message(s){$("status").textContent=s}
+function update(){
+ const c=course(),busy=!!projectile||boltUntil>performance.now(),can=active&&!done&&!busy;
+ $("rangeName").textContent=(level===0?"PRACTICE":level===16?"MIDNIGHT":"LEVEL "+String(level).padStart(2,"0"))+" · "+c[1].toLocaleString("en-US")+" YD";
+ $("distance").textContent=c[1].toLocaleString("en-US")+" yd";$("weatherFact").textContent=c[2];$("rifleFact").textContent=rifles[rifle].short;
+ $("azRead").textContent=(az>=0?"+":"")+az.toFixed(1)+"°";$("elRead").textContent=(el>=0?"+":"")+el.toFixed(1)+"°";$("azInput").value=az;$("elInput").value=el;
+ for(const b of document.querySelectorAll("[data-d], .slider"))b.disabled=!can;
+ for(const v of ["normal","binos","aim"]){$(v).classList.toggle("active",view===v);$(v).setAttribute("aria-pressed",String(view===v))}
+ $("zoomLabel").textContent=zoom+"×";$("zoomDown").disabled=view!=="binos"||zoom<=4;$("zoomUp").disabled=view!=="binos"||zoom>=40;
+ $("nv").hidden=level!==16;$("nv").textContent=nightVision?"NV ON":"NV OFF";$("nv").setAttribute("aria-pressed",String(nightVision));
+ const paperHits=shots.filter(onPaper).length;
+ const last=shots[shots.length-1],showMiss=view==="binos"&&last&&!onPaper(last);
+ $("viewHint").textContent=view!=="binos"?"1× · Use binoculars to inspect the target.":showMiss?missDescription(last.x,last.y):shots.length?(paperHits+" of "+shots.length+" on paper · Latest impact highlighted"):"Inspect the target, flags and impact marks.";
+ $("viewHint").classList.toggle("miss-feedback",!!showMiss);
+ $("lastShotPanel").hidden=!last;
+ $("lastShotPanel").classList.toggle("is-miss",!!last&&last.score===0);
+ if(last){$("lastShotNumber").textContent="SHOT #"+shots.length;$("lastShotText").textContent=last.score===0?last.description:last.score===10?"BULLSEYE · 10 points":"Hit · "+last.score+" points"+(last.inspected?" · "+last.description:" · inspect with binoculars");}
+ else $("lastShotText").textContent="";
+
+ $("fireBtn").disabled=!can||!chamber||view!=="aim";$("boltBtn").disabled=!can||chamber;
+ $("chamber").textContent=projectile?"Projectile in flight":boltUntil>performance.now()?"Cycling bolt…":done?"Round complete":chamber?"Chamber ready":"Empty chamber — cycle bolt";
+ $("score").innerHTML=score+" <small>/ "+(level===0?"∞":"50")+"</small>";
+ $("shotCount").textContent=(level===0?shots.length+" practice shot"+(shots.length===1?"":"s"):shots.length+" of 5 shots")+" · "+paperHits+" on paper";
+ $("shotDots").innerHTML=(level===0?shots.slice(-5):Array.from({length:5},(_,i)=>shots[i])).map(s=>"<div class='shot-dot"+(s?" recorded":"")+"'>"+(s?s.score:"·")+"</div>").join("");
+ $("history").replaceChildren();if(!shots.length){let li=document.createElement("li");li.textContent="No shots yet.";li.className="tiny";$("history").append(li)}
+ for(let i=shots.length-1;i>=0&&i>=shots.length-100;i--){let s=shots[i],li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("strong");a.textContent="#"+(i+1)+" · "+((s.score===0||s.inspected)?s.description:"Inspect with binoculars");b.textContent=s.score+" pts";li.append(a,b);$("history").append(li)}
+ $("resetPractice").hidden=level!==0;$("resetPractice").disabled=!active||busy;$("traceToggle").hidden=level!==0;$("trajectory").classList.toggle("show",level===0&&$("showTrace").checked);drawTrace();
+}
+function startRound(n,r){level=n;rifle=r;binocularZoom=courses[n][6]===0?12:courses[n][6]===1?24:32;active=true;done=false;score=0;shots=[];az=0;el=0;chamber=true;projectile=null;boltUntil=0;lastPath=[];seed=Math.random()*10000;terrainSeed=level*59+34;windSign=Math.random()<.5?-1:1;windPhase=Math.random()*TAU;roundStart=performance.now()/1000;flashUntil=impactUntil=boltStart=recoilStart=0;nightVision=level===16;nextThunder=roundStart+17+Math.random()*10;lightningUntil=0;setView("normal");message("Round ready. Inspect the target with binoculars, then switch to Aim.");update();initAudio()}
+function resetPractice(){if(level!==0||projectile||boltUntil>performance.now())return;shots=[];score=0;lastPath=[];chamber=true;message("Practice target reset. Chamber ready.");update()}
+function fire(){if(!active||done||!chamber||projectile||view!=="aim"||boltUntil>performance.now())return;initAudio();const now=performance.now(),result=flightModel(az,el,now/1000,true);chamber=false;projectile={...result,start:now,end:now+clamp(result.time*1150,650,2500)};recoilStart=now;flashUntil=now+rifles[rifle].flashMs;shotSound();message("Shot away…");update()}
+function finishShot(now){const p=projectile;if(!p)return;projectile=null;score+=p.score;const desc=p.score===10?"Bullseye":p.score?direction(p.x,p.y):onPaper(p)?"On paper, outside scoring rings: "+direction(p.x,p.y):missDescription(p.x,p.y);shots.push({x:p.x,y:p.y,score:p.score,description:desc,inspected:view==="binos"});lastPath=p.path;impactUntil=now+700;if(p.score)impactSound();if(level!==0&&shots.length>=5){done=true;message("Round complete · "+score+"/50 points. Inspect the target or start another course.");update();$("resultHeading").textContent=level===16?"Midnight challenge complete":"Round complete";$("resultScore").textContent=score+" / 50";$("resultText").textContent=shots.filter(x=>x.score===10).length+" bullseye(s) · "+shots.filter(x=>x.score>0).length+" of 5 shots on target."+(p.score===0?" Last shot: "+desc+".":"");$("nextResult").disabled=level===16;if(!$("setup").open)$("results").showModal()}
+ else{message((p.score===10?"BULLSEYE!":p.score?"Hit · "+p.score+" points":desc)+" — cycle the bolt to chamber the next shot.");update()}}
+function cycleBolt(){if(!active||done||projectile||chamber||boltUntil>performance.now())return;initAudio();boltStart=performance.now();boltUntil=boltStart+rifles[rifle].boltMs;boltSound();message("Cycling the bolt…");update()}
+function drawTrace(){const tc=$("trace"),c=tc.getContext("2d"),w=tc.width,h=tc.height;c.clearRect(0,0,w,h);c.fillStyle="#101b1d";c.fillRect(0,0,w,h);c.strokeStyle="#34484a";for(let x=0;x<w;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=22){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}if(lastPath.length<2){c.font="12px monospace";c.fillStyle="#9aa99c";c.fillText("Fire a practice shot to see the virtual path.",16,28);return}let min=Math.min(-.5,...lastPath.map(p=>p.y)),max=Math.max(.5,...lastPath.map(p=>p.y)),scale=(h-28)/(max-min),y=p=>h-14-(p-min)*scale,x=p=>12+p/virtualRange()*(w-24);c.strokeStyle="#d9ea9d";c.lineWidth=2;c.beginPath();lastPath.forEach((p,i)=>i?c.lineTo(x(p.z),y(p.y)):c.moveTo(x(p.z),y(p.y)));c.stroke();c.fillStyle="#f1bb69";c.fillRect(w-13,y(targetY())-4,3,8);c.fillStyle="#9aa99c";c.font="10px monospace";c.fillText("LAUNCH",14,h-3);c.fillText("TARGET",w-62,h-3)}
+function palette(nv,night,biome){
+ if(nv)return {sky:["#0c2915","#153e21","#24502c"],far:"#30613b",mid:"#244c30",near:"#1c3824",ground:["#213e29","#193723","#152b1b"],grass:["#365b38","#426542","#14321d"],snow:"#79a46e",cloud:"#31523a",bench:"#263f2b",benchDark:"#142b1a",wood:"#4c7149",tree:"#102b17",mist:"#668b60",ink:"#d2f3a5"};
+ if(night)return {sky:["#080f23","#101c37","#25354a"],far:"#31434d",mid:"#1e3440",near:"#152b35",ground:["#1b3034","#14282c","#0c1a20"],grass:["#28424a","#344c50","#101c20"],snow:"#738597",cloud:"#24334a",bench:"#23343a",benchDark:"#142329",wood:"#394348",tree:"#101e28",mist:"#526878",ink:"#dce4c5"};
+ if(biome===1)return {sky:["#5f99ac","#91b6bb","#cfccb3"],far:"#84999a",mid:"#8a9385",near:"#7c846c",ground:["#9b9469","#8c865c","#777650"],grass:["#b5af77","#777b51","#aaa26e"],snow:"#d9d9bc",cloud:"#dfdabd",bench:"#665c48",benchDark:"#38392f",wood:"#8a7250",tree:"#445746",mist:"#c8c3ae",ink:"#e9ebd7"};
+ if(biome===2)return {sky:["#4b7b92","#80a2af","#b5beb5"],far:"#7b949b",mid:"#607b80",near:"#405d62",ground:["#67796b","#536c5e","#40564c"],grass:["#82927a","#3c5548","#a2a887"],snow:"#cad8ce",cloud:"#b4c0b7",bench:"#696652",benchDark:"#343f35",wood:"#8c7c59",tree:"#233f3d",mist:"#c7d1c3",ink:"#eff2d7"};
+ return {sky:["#6099ac","#93bac0","#d7d6b2"],far:"#9dae98",mid:"#778e7c",near:"#537968",ground:["#719357","#587947","#466339"],grass:["#90aa65","#416043","#a5ad74"],snow:"#caccad",cloud:"#e1dcc2",bench:"#795e3e",benchDark:"#43392b",wood:"#a28157",tree:"#35594d",mist:"#dce0be",ink:"#f2ecd0"}
+}
+function drawSky(p,night,nv,t){
+ const rain=course()[5];for(let i=0;i<8;i++){const f=i/7;fill(0,i*24,W,24,p.sky[Math.min(2,Math.floor(f*3))])}
+ if(night){for(let i=0;i<70;i++){let x=rnd(i+400)*W,y=rnd(i+520)*103;fill(x,y,i%10===0?2:1,i%10===0?2:1,nv?"#80b873":"#b4c0b8")}disk(516,42,17,nv?"#b7d79a":"#d9d7aa");disk(524,37,15,p.sky[0])}
+ else if(rain<.5){disk(534,43,19,rain>0?"#c4bd99":"#f5dfa0");if(!rain)disk(534,43,14,"#f8e9be")}
+ if(rain>0){ctx.globalAlpha=rain*.42;fill(0,0,W,140,"#344856");ctx.globalAlpha=1}
+ for(let i=0;i<9;i++){let x=((rnd(210+i)*W+t*(1+course()[4]*.25)+i*13)%(W+150))-75,y=15+rnd(220+i)*70,wide=30+rnd(230+i)*85;ctx.globalAlpha=night?.22:rain>.6?.65:.55;fill(x,y,wide,6,p.cloud);fill(x+10,y-5,wide*.65,6,p.cloud);fill(x+wide*.2,y+6,wide*.75,4,p.cloud);ctx.globalAlpha=1}
+}
+function ridge(y,amp,color,offset,sharp){let pts=[[0,H]];for(let x=-12;x<=W+12;x+=12){let a=Math.sin(x*.015+offset)*amp*.35+Math.sin(x*.044+offset*2)*amp*.24+(rnd(x+offset*17)-.5)*amp*(sharp?.9:.28);pts.push([x,y-a])}pts.push([W,H]);poly(pts,color)}
+function pine(x,y,h,c){let w=h*.48;fill(x-1,y-h*.2,2,h*.2,c);for(let i=0;i<3;i++){let top=y-h+i*h*.23;poly([[x,top],[x-w*(.63+i*.18),top+h*.48],[x+w*(.63+i*.18),top+h*.48]],c)}}
+function sceneGround(p,biome,optic,t){
+ const high=biome>=2;ridge(115,high?64:25,p.far,3.2,high);if(high){for(let i=0;i<5;i++){let x=38+i*144,y=86+rnd(i+2)*14;poly([[x-20,y+15],[x,y-20],[x+23,y+18],[x+6,y+8],[x-1,y+15]],p.snow)}}ridge(132,high?36:22,p.mid,6.8,high);ridge(148,high?20:14,p.near,10.2,false);
+ for(let i=0;i<120;i++){let x=rnd(i+700)*W,y=145+(rnd(i+850)-.5)*11,h=4+rnd(i+990)*(high?17:11);pine(x,y,h,i%3===0?p.near:p.tree)}
+ poly([[0,151],[75,148],[160,153],[250,149],[340,153],[440,148],[550,151],[W,147],[W,H],[0,H]],p.ground[0]);
+ for(let y=157;y<H;y+=4){let shade=Math.min(2,Math.floor((y-153)/62));fill(0,y,W,4,p.ground[shade])}
+ // Perspective mowing stripes and a winding range lane.
+ poly([[314,152],[337,152],[468,H],[139,H]],p.ground[1]);poly([[324,154],[329,154],[369,H],[277,H]],p.ground[0]);
+ if(optic){poly([[302,151],[338,151],[426,H],[214,H]],p.ground[1]);poly([[319,151],[323,151],[335,H],[300,H]],p.ground[0])}
+ for(let i=0;i<480;i++){let y=156+rnd(i+1300)*(H-156),x=rnd(i+1900)*W,f=(y-150)/170,w=Math.max(1,Math.floor(f*7));if(Math.abs(x-325)<(y-145)*.35)continue;fill(x,y,w,Math.max(1,Math.floor(f*2)),p.grass[i%3]);if(i%5===0&&f>.4){let sway=Math.sin(t*2+i)*windAt(t)*.35;line([[x,y],[x+sway,y-w]],p.grass[i%3])}}
+ for(let i=0;i<8;i++){let x=i<4?18+i*55:465+(i-4)*53,y=151+rnd(i+60)*30;pine(x,y,10+rnd(i+64)*24,p.tree)}
+ // Range boundary stakes, alternating small marks down the lane.
+ for(let i=0;i<7;i++){let d=Math.pow(i/6,1.7),y=155+d*105,spread=24+d*132;for(const side of [-1,1]){let x=325+side*spread;fill(x,y-3-d*8,2+d*2,5+d*8,p.benchDark);fill(x,y-3-d*8,2+d*2,2,p.snow)}}
+}
+function targetGeometry(){let type=course()[6],base=[4.3,2.2,1.5,1.5][type],r=view==="binos"?Math.min(83,base*zoom):base,x=view==="normal"?329:320,y=view==="normal"?151:150;return {x,y,r}}
+function onPaper(s){const radius=targetRadius();return Math.abs(s.x)<=radius*1.06&&Math.abs(s.y)<=radius*1.06}
+function impactGroups(g){
+ const groups=[],threshold=Math.max(3,g.r*.055),radius=targetRadius();
+ for(let i=0;i<shots.length;i++){
+  const s=shots[i];if(!onPaper(s))continue;
+  const x=g.x+s.x/radius*g.r,y=g.y-s.y/radius*g.r;
+  const group=groups.find(a=>Math.hypot(a.x-x,a.y-y)<=threshold);
+  if(group){group.count++;group.latest=i;group.latestX=x;group.latestY=y;group.points.push({x,y})}
+  else groups.push({x,y,count:1,latest:i,latestX:x,latestY:y,points:[{x,y}]});
+ }
+ return groups;
+}
+function drawTarget(p,t){const {x,y,r}=targetGeometry(),night=level===16&&!nightVision;
+ let board=r*1.22,leg=Math.max(2,Math.round(r*.8)),wide=Math.max(1,Math.round(r*.1));
+ fill(x-r*.72,y+board-1,wide,leg+1,p.benchDark);fill(x+r*.72-wide,y+board-1,wide,leg+1,p.benchDark);
+ fill(x-board,y-board,board*2,board*2,night?"#62706a":p.wood);fill(x-r*1.06,y-r*1.06,r*2.12,r*2.12,night?"#67716e":nightVision?"#aacb96":"#efe5cc");
+ disk(x,y,r,nightVision?"#294b31":night?"#172b34":"#e3dac1");for(let k=10;k>=1;k--){let rr=r*k/10,col=nightVision?(k>6?"#78966e":k>3?"#316044":"#172f21"):night?(k>6?"#82908a":k>3?"#455250":"#263536"):(k>6?"#e6dac2":k>3?"#9eaaa2":"#273d42");disk(x,y,rr,col);if(r>=21){ctx.beginPath();ctx.arc(x,y,rr,0,TAU);ctx.strokeStyle=nightVision?"#1f482b":night?"#273735":"#5c6a5c";ctx.lineWidth=.65;ctx.stroke()}}
+ disk(x,y,Math.max(1,r*.1),nightVision?"#c9f5a4":night?"#c8bea2":"#e7aa57");
+ // Draw actual archived impact positions. Group marks only when they overlap at this magnification.
+ const marks=view==="binos"?impactGroups({x,y,r}):[];
+ for(const mark of marks){
+  const px=mark.x,py=mark.y,latest=mark.latest===shots.length-1;
+  const hole=Math.max(1.15,r*.033),rim=Math.max(2,r*.061);
+  for(const point of mark.points){disk(point.x,point.y,Math.max(1.7,r*.042),nightVision?"#d1e8be":"#fff1d6");disk(point.x,point.y,Math.max(1,r*.025),nightVision?"#0a160a":"#10191b")}
+  if(latest&&r>=19){
+   ctx.strokeStyle=nightVision?"#d1ff9d":"#ffd174";ctx.lineWidth=1.25;
+   ctx.beginPath();ctx.arc(mark.latestX,mark.latestY,rim+2.5,0,TAU);ctx.stroke();
+  }
+  if(mark.count>1&&r>=17){
+   const label="×"+mark.count;ctx.font="bold 10px monospace";
+   const bw=ctx.measureText(label).width+6,bx=clamp(px+rim+4,3,W-bw-3),by=clamp(py-rim-12,27,H-16);
+   fill(bx,by,bw,13,"#132022");ctx.fillStyle=latest?"#ffd174":"#e3ead2";ctx.fillText(label,bx+3,by+10);
+  }
+ }
+ if(view==="binos"&&impactUntil>performance.now()&&shots.length&&shots.at(-1).score){let s=shots.at(-1),f=(impactUntil-performance.now())/700;ctx.globalAlpha=f*.8;disk(x+s.x/targetRadius()*r,y-s.y/targetRadius()*r,Math.max(2,r*(.1+.25*(1-f))),nightVision?"#d5f8ba":"#f8d285");ctx.globalAlpha=1}
+ const poleX=x+r*1.65+4,top=y-r*1.1-1,poleH=Math.max(10,r*2.6);fill(poleX,top,Math.max(1,r*.07),poleH,p.benchDark);
+ const w=windAt(t),extension=clamp(Math.abs(w)/4,.12,1),sgn=Math.abs(w)>.15?Math.sign(w):1,fl=Math.max(5,r*1.2),dy=(1-extension)*fl*.68,amp=Math.sin(t*5+poleX)*extension*Math.max(1,r*.12);
+ let qx=poleX+sgn*fl*extension,qy=top+dy+amp;
+ poly([[poleX,top],[qx,qy],[qx,qy+Math.max(2,r*.28)],[poleX,top+Math.max(3,r*.45)]],nightVision?"#b8d695":"#df8455");
+ if(r>=12)line([[poleX+sgn*fl*extension*.35,top+dy*.35],[poleX+sgn*fl*extension*.35,top+dy*.35+r*.37]],nightVision?"#537448":"#e7d5b7",Math.max(1,r*.12));
+ if(view!=="normal"&&r>20){ctx.fillStyle=p.ink;ctx.font="8px monospace";ctx.textAlign="center";ctx.fillText("WIND",poleX,top-5);ctx.textAlign="left"}
+}
+function bench(p,t){poly([[38,286],[155,241],[502,241],[619,286],[619,320],[38,320]],p.benchDark);poly([[52,276],[163,237],[497,237],[591,276]],p.wood);fill(45,277,553,14,p.bench);fill(61,291,521,29,p.benchDark);for(let i=0;i<16;i++){let x=90+rnd(i+373)*470,y=249+rnd(i+477)*26;fill(x,y,15+rnd(i+111)*45,1,p.bench)}
+ // binoculars left, notebook right.
+ fill(140,260,45,13,"#27362f");fill(142,254,15,15,"#3b4a42");fill(165,254,15,15,"#3b4a42");fill(143,266,13,4,"#122025");fill(166,266,13,4,"#122025");poly([[460,250],[509,250],[520,268],[465,268]],"#d1c8a5");for(let i=0;i<4;i++)line([[470,253+i*3],[507,253+i*3]],"#887e66");fill(504,249,2,21,"#353d38");
+ drawRifle(p,t,false)
+}
+function riflePose(now,aiming){
+ const r=rifles[rifle],elapsed=now-recoilStart,f=clamp(elapsed/r.recoilMs,0,1);
+ const kick=recoilStart>0&&elapsed>=0&&elapsed<r.recoilMs?Math.round(r.kick*(1-f)*(1-f)):0;
+ const stroke=boltUntil>now?Math.round(Math.sin(clamp((now-boltStart)/(boltUntil-boltStart),0,1)*Math.PI)*r.boltTravel):0;
+ return {x:320+Math.round(az*.55),front:(aiming?218:228)+r.frontOffset+kick,kick,stroke};
+}
+function drawRifle(p,t,aiming){
+ const pose=riflePose(t*1000,aiming),r=rifles[rifle],x=pose.x,front=pose.front,k=pose.kick,bolt=pose.stroke;
+ const nv=nightVision&&level===16,metal=nv?"#2b4c31":"#243437",edge=nv?"#75a26e":"#78888a",shadow=nv?"#152e1b":"#152124";
+ const wood=nv?(rifle===0?"#72945b":rifle===1?"#42653c":"#354d3d"):r.color,light=nv?"#8ab077":r.stockLight,dark=nv?"#28432b":r.stockDark;
+ const rear=308+k,shoulder=282+k,neck=253+k,receiver=266+k;
+ // Deliberately stylized game sprites, not detailed mechanical models.
+ if(rifle===0){
+  // light, slender sport stock
+  poly([[x-18,320],[x-17,shoulder+4],[x-10,neck+3],[x-6,front+15],[x+6,front+15],[x+10,neck+3],[x+17,shoulder+4],[x+18,320]],wood);
+  poly([[x-18,320],[x-17,shoulder+4],[x-10,neck+3],[x-6,front+15],[x-2,front+15],[x-5,neck+8],[x-10,rear],[x-10,320]],light);
+  fill(x-4,front,8,receiver-front,metal);fill(x-2,front,2,receiver-front,edge);fill(x-6,front-2,12,4,shadow);
+  fill(x-10,receiver,20,15,metal);fill(x-8,receiver+2,16,3,edge);
+  fill(x+7+bolt,receiver+6,11,4,edge);disk(x+18+bolt,receiver+8,3,shadow);
+  fill(x-11,292+k,22,10,dark);
+ }else if(rifle===1){
+  // broader walnut competition stock
+  poly([[x-26,320],[x-24,289+k],[x-17,shoulder-8],[x-10,front+17],[x+10,front+17],[x+17,shoulder-8],[x+24,289+k],[x+26,320]],wood);
+  poly([[x-26,320],[x-24,289+k],[x-17,shoulder-8],[x-10,front+17],[x-5,front+17],[x-9,shoulder-5],[x-17,320]],light);
+  for(let j=0;j<4;j++)line([[x+12+j%2*2,289+k+j*6],[x+15+j%2*2,298+k+j*5]],dark);
+  fill(x-5,front,10,receiver-front,metal);fill(x-3,front+1,3,receiver-front-1,edge);
+  fill(x-8,front-2,16,5,shadow);fill(x-13,receiver-2,26,21,metal);fill(x-11,receiver,22,4,edge);
+  fill(x+11+bolt,receiver+7,14,5,edge);disk(x+25+bolt,receiver+10,4,shadow);fill(x-15,297+k,30,10,dark);
+ }else{
+  // visually heavy, dark competition chassis
+  poly([[x-38,320],[x-35,289+k],[x-24,shoulder-12],[x-13,front+15],[x+13,front+15],[x+24,shoulder-12],[x+35,289+k],[x+38,320]],wood);
+  poly([[x-36,320],[x-32,289+k],[x-24,shoulder-12],[x-13,front+15],[x-8,front+15],[x-17,shoulder-6],[x-24,320]],light);
+  fill(x-12,front,24,receiver-front,metal);fill(x-8,front+2,5,receiver-front-2,edge);fill(x-15,front-3,30,7,shadow);fill(x-11,front-1,22,2,edge);
+  fill(x-21,receiver-4,42,22,shadow);fill(x-21,receiver-4,42,5,edge);
+  for(let j=0;j<3;j++){fill(x-28+j*2,287+k+j*8,12,4,dark);fill(x+16-j*2,287+k+j*8,12,4,dark)}
+  fill(x+18+bolt,receiver+8,16,6,edge);disk(x+34+bolt,receiver+11,5,shadow);fill(x-24,300+k,48,12,dark);
+ }
+ if(aiming){
+  const wide=rifle===0?16:rifle===1?24:34,outer=wide+14,skin=nv?"#65754f":"#9f815d";
+  poly([[x-outer,320],[x-outer+4,302+k],[x-wide,291+k],[x-wide+8,296+k],[x-wide+5,320]],skin);
+  poly([[x+outer,320],[x+outer-4,305+k],[x+wide,293+k],[x+wide-7,298+k],[x+wide-5,320]],skin);
+ }
+}
+function riflePreview(){
+ const id=Number($("rifleSelect").value),r=rifles[id]||rifles[1],c=$("riflePreview"),v=c.getContext("2d"),w=c.width,h=c.height;
+ const rect=(x,y,b,d,color)=>{v.fillStyle=color;v.fillRect(x,y,b,d)};
+ const shape=(ps,col)=>{v.fillStyle=col;v.beginPath();for(let i=0;i<ps.length;i++)i?v.lineTo(ps[i][0],ps[i][1]):v.moveTo(ps[i][0],ps[i][1]);v.closePath();v.fill()};
+ v.clearRect(0,0,w,h);rect(0,0,w,h,"#101c20");rect(12,h-14,w-24,1,"#34484a");
+ const wood=r.color,light=r.stockLight,dark=r.stockDark,metal="#3b4b4d",highlight="#7d9091",deep="#1c2a2c";
+ // Original side silhouettes for selection. The same palette is used in the bench and Aim view.
+ if(id===0){
+  shape([[24,55],[30,40],[76,43],[112,31],[147,34],[174,40],[224,42],[218,52],[139,55],[107,51],[80,58],[29,70]],wood);
+  shape([[29,42],[76,45],[110,34],[151,36],[173,42],[217,44],[191,47],[111,42],[75,53]],light);
+  rect(24,48,5,20,dark);rect(115,30,42,8,metal);rect(157,34,133,4,metal);rect(164,34,124,1,highlight);rect(288,32,8,6,deep);rect(119,29,33,2,highlight);
+  rect(130,40,7,6,deep);rect(136,44,6,3,highlight);rect(174,43,42,3,dark);
+ }else if(id===1){
+  shape([[17,55],[20,37],[68,39],[100,29],[151,31],[175,39],[224,42],[232,51],[155,56],[113,55],[90,65],[29,70],[17,65]],wood);
+  shape([[20,39],[70,41],[100,32],[151,33],[175,40],[225,43],[212,47],[157,47],[112,42],[80,52],[25,55]],light);
+  rect(17,45,5,22,dark);rect(104,28,56,11,metal);rect(160,32,142,6,metal);rect(165,32,133,2,highlight);rect(300,30,10,9,deep);rect(109,27,46,2,highlight);
+  rect(134,39,7,8,deep);rect(140,44,8,4,highlight);for(let i=0;i<4;i++)rect(174+i*11,47,7,2,dark);
+ }else{
+  shape([[13,48],[20,34],[66,34],[87,28],[165,28],[191,39],[238,39],[244,56],[156,58],[117,55],[101,70],[74,70],[65,59],[22,70],[13,62]],wood);
+  shape([[20,36],[67,36],[86,31],[166,31],[192,42],[237,42],[231,47],[155,48],[119,41],[69,44],[21,51]],light);
+  rect(12,41,7,27,deep);rect(97,29,72,13,metal);rect(173,32,116,9,metal);rect(178,32,107,2,highlight);rect(287,29,27,14,deep);rect(289,32,21,3,highlight);
+  rect(141,41,8,10,deep);rect(148,47,10,5,highlight);for(let i=0;i<4;i++)rect(182+i*12,47,8,3,dark);
+  rect(98,50,15,14,deep);rect(104,53,9,7,wood);
+ }
+ $("rifleTraits").textContent=r.traits;
+}
+function weatherFx(p,t){let rain=course()[5];if(rain>0){ctx.globalAlpha=rain*.27;fill(0,0,W,H,p.mist);ctx.globalAlpha=1;let count=Math.floor(80+rain*170);ctx.strokeStyle=rain>.5?"#b5ccd0":"#c5d3c8";ctx.globalAlpha=.18+rain*.2;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<count;i++){let x=(rnd(i+3300)*W+t*windAt(t)*30+W*100)%W,y=(rnd(i+3800)*H+t*(220+rain*220))%H;ctx.moveTo(x,y);ctx.lineTo(x-windAt(t)*1.4,y-6-rain*8)}ctx.stroke();ctx.globalAlpha=1;if(rain>.65){ctx.globalAlpha=.14;fill(0,102,W,82,p.mist);ctx.globalAlpha=1}}
+ if(lightningUntil>performance.now()){ctx.globalAlpha=.28;fill(0,0,W,H,"#edf6de");ctx.globalAlpha=1;line([[508,0],[489,29],[504,29],[474,73],[491,46],[478,46]],"#eef8d8",2)}
+}
+const binocularMask=document.createElement("canvas");binocularMask.width=W;binocularMask.height=H;
+{const m=binocularMask.getContext("2d");m.fillStyle="#071014";m.fillRect(0,0,W,H);m.globalCompositeOperation="destination-out";for(const x of [240,400]){m.beginPath();m.arc(x,160,151,0,TAU);m.fill()}}
+function overlays(p,t){
+ if(view==="binos"){
+  const m=binocularMask;ctx.drawImage(m,0,0);
+  ctx.strokeStyle="#334743";ctx.lineWidth=2;const alpha=Math.acos(80/151);ctx.beginPath();ctx.arc(240,160,151,alpha,TAU-alpha);ctx.stroke();ctx.beginPath();ctx.arc(400,160,151,Math.PI+alpha,Math.PI*3-alpha);ctx.stroke();
+ }else if(view==="aim"){const {x,y,r}=targetGeometry();let rx=x+az*5,ry=y-el*3.5;ctx.globalAlpha=.8;line([[rx-18,ry],[rx-5,ry]],p.ink);line([[rx+5,ry],[rx+18,ry]],p.ink);line([[rx,ry-18],[rx,ry-5]],p.ink);line([[rx,ry+5],[rx,ry+18]],p.ink);disk(rx,ry,1,p.ink);ctx.globalAlpha=1;
+  fill(7,263,105,41,"#102024");ctx.fillStyle=p.ink;ctx.font="10px monospace";ctx.fillText("GAME DIALS",14,275);ctx.fillText("AZ "+az.toFixed(1)+"°",14,288);ctx.fillText("EL "+el.toFixed(1)+"°",14,299)
+ }
+ if(level===16&&nightVision){ctx.globalAlpha=.11;for(let i=0;i<850;i++)fill(rnd(i+7000+Math.floor(t*5))*W,rnd(i+8100+Math.floor(t*5))*H,1,1,i%2?"#b5ef8a":"#00280d");ctx.globalAlpha=1;for(let y=0;y<H;y+=3){ctx.globalAlpha=.13;fill(0,y,W,1,"#071f0d")}ctx.globalAlpha=1}
+ // Compact rangefinder-style readout. No calibrated measurements are derived from this display.
+ fill(8,8,127,18,"#152529");ctx.fillStyle=p.ink;ctx.font="10px monospace";ctx.fillText((level===16&&nightVision?"NV · ":"")+course()[1].toLocaleString("en-US")+" YD · "+zoom+"X",13,20);
+ fill(500,8,132,18,"#152529");ctx.fillStyle=p.ink;ctx.textAlign="right";ctx.fillText(view==="normal"?"FIELD VIEW":view==="binos"?"BINOCULARS":"AIM VIEW",626,20);ctx.textAlign="left"
+}
+function draw(now){const t=now/1000,night=level===16,nv=night&&nightVision,p=palette(nv,night,course()[6]);ctx.clearRect(0,0,W,H);drawSky(p,night,nv,t);sceneGround(p,course()[6],view==="binos",t);drawTarget(p,t);if(view==="normal")bench(p,t);else if(view==="aim")drawRifle(p,t,true);weatherFx(p,t);
+ if(projectile){let f=clamp((now-projectile.start)/(projectile.end-projectile.start),0,1);let g=targetGeometry(),px=320+(g.x-320)*f+Math.sin(f*Math.PI)*az*1.8,py=238+(g.y-238)*f-Math.sin(f*Math.PI)*48;ctx.globalAlpha=.85;disk(px,py,Math.max(1,3-f*2),"#ffe0a0");ctx.globalAlpha=1}
+ if(flashUntil>now&&view==="aim"){const r=rifles[rifle],pos=riflePose(now,true),f=clamp((flashUntil-now)/r.flashMs,.18,1),size=r.flashSize*f;ctx.globalAlpha=.9;poly([[pos.x-size*1.4,pos.front],[pos.x-size*.45,pos.front-size*.4],[pos.x,pos.front-size*1.25],[pos.x+size*.45,pos.front-size*.4],[pos.x+size*1.4,pos.front],[pos.x+size*.4,pos.front+size*.32],[pos.x,pos.front+size*.55],[pos.x-size*.4,pos.front+size*.32]],"#f7ac55");disk(pos.x,pos.front,Math.max(1,size*.48),"#fff2b5");ctx.globalAlpha=1}
+ overlays(p,t);
+}
+// Native, preloaded Ogg media players, matching ARTILLERY 80's audio playback.
+// Audio assets are original game effects/approximations; no music.
+const AUDIO_SRC={"bolt_223":"assets/bolt_223.ogg","bolt_308":"assets/bolt_308.ogg","bolt_50":"assets/bolt_50.ogg","crickets":"assets/crickets.ogg","impact":"assets/impact.ogg","rain":"assets/rain.ogg","raindrop":"assets/raindrop.ogg","shot_223":"assets/shot_223.ogg","shot_308":"assets/shot_308.ogg","shot_50":"assets/shot_50.ogg","thunder":"assets/thunder.ogg","wind":"assets/wind.ogg"};
+const clips=Object.create(null), ambientNames=new Set(["wind","rain","thunder","raindrop","crickets"]);
+let muted=false,interacted=false,effectsStatus="Click Test sound to check effects",ambientStatus="environment waiting",windWeight=.10,rainWeight=0,loopPending=new Set();
+function audioStatus(){const el=$("audioStatus");if(el)el.textContent=muted?"Sound muted.":effectsStatus+" · "+ambientStatus}
+function loadClips(){
+ if(typeof Audio!=="function"){effectsStatus="Browser audio is unavailable";audioStatus();return}
+ for(const [name,src] of Object.entries(AUDIO_SRC)){
+  try{const a=new Audio(src);a.preload="auto";a.loop=name==="wind"||name==="rain";a.volume=0;
+   a.addEventListener("error",()=>{if(ambientNames.has(name))ambientStatus="environment clip unavailable";else effectsStatus="Audio clip unavailable — try the ZIP with its assets folder";audioStatus()});
+   clips[name]=a;
+  }catch(e){console.warn("Unable to load audio clip",name,e)}
+ }
+}
+function targetVolume(name){if(muted)return 0;if(name==="wind")return clamp(Number($("ambVolume").value)/100*windWeight,0,1);if(name==="rain")return clamp(Number($("ambVolume").value)/100*rainWeight,0,1);return Number($(ambientNames.has(name)?"ambVolume":"sfxVolume").value)/100}
+function setVolumes(){
+ for(const [name,a] of Object.entries(clips)){a.volume=targetVolume(name);if(muted){try{a.pause()}catch(e){}}}
+ audioStatus();
+}
+function setRate(a,rate){try{a.playbackRate=rate;a.preservesPitch=false}catch(e){}}
+function playClip(name,rate=1){
+ if(muted||!interacted)return;
+ const a=clips[name],ambient=ambientNames.has(name);if(!a){effectsStatus="Audio player unavailable";audioStatus();return}
+ try{a.volume=targetVolume(name);if(!a.volume)return;setRate(a,rate);try{a.currentTime=0}catch(e){}
+  const p=a.play();if(p&&typeof p.then==="function")p.then(()=>{if(!ambient)effectsStatus="Effects ready";audioStatus()}).catch(e=>{if(ambient)ambientStatus="environment playback blocked";else effectsStatus="Playback blocked: "+(e.name||"check browser audio")+" — try Test sound";audioStatus()});
+  else{if(!ambient)effectsStatus="Effects ready";audioStatus()}
+ }catch(e){if(ambient)ambientStatus="environment playback failed";else effectsStatus="Playback failed — check browser audio";audioStatus()}
+}
+function startLoop(name){
+ const a=clips[name];if(!a||muted||!a.paused||loopPending.has(name))return;
+ try{a.volume=targetVolume(name);loopPending.add(name);const p=a.play();if(p&&typeof p.then==="function")p.then(()=>{loopPending.delete(name);ambientStatus="environment ready";audioStatus()}).catch(()=>{loopPending.delete(name);ambientStatus="environment blocked — try Test sound";audioStatus()});else{loopPending.delete(name);ambientStatus="environment ready";audioStatus()}}
+ catch(e){loopPending.delete(name);ambientStatus="environment unavailable";audioStatus()}
+}
+function initAudio(){interacted=true;if(muted)return;setVolumes();startLoop("wind");startLoop("rain")}
+function shotSound(){playClip("shot_"+rifles[rifle].audioKey)}
+function boltSound(){playClip("bolt_"+rifles[rifle].audioKey)}
+function impactSound(){playClip("impact",1)}
+function previewRifleSound(){const chosen=rifles[Number($("rifleSelect").value)];if(!chosen)return;if(muted||Number($("sfxVolume").value)===0){muted=false;$("mute").textContent="Sound: ON";$("mute").setAttribute("aria-pressed","false");if(Number($("sfxVolume").value)===0)$("sfxVolume").value=80;}interacted=true;setVolumes();playClip("shot_"+chosen.audioKey)}
+function testSound(){
+ if(muted){muted=false;$("mute").textContent="Sound: ON";$("mute").setAttribute("aria-pressed","false")}
+ if(Number($("sfxVolume").value)===0)$("sfxVolume").value=80;
+ initAudio();playClip("impact");
+}
+function thunder(){playClip("thunder",.92+Math.random()*.12)}
+function ambience(now){if(!active||!interacted||muted)return;let w=Math.abs(windAt(now/1000)),r=course()[5];windWeight=clamp(.09+w*.10,0,.78);rainWeight=r?(.26+r*.57):0;if(clips.wind)clips.wind.volume=targetVolume("wind");if(clips.rain)clips.rain.volume=targetVolume("rain")}
+loadClips();
+let lastAmbient=0,nextCricket=0,nextRainTap=0,lastDraw=-100;
+function loop(now){if(projectile&&now>=projectile.end)finishShot(now);if(boltUntil&&now>=boltUntil){boltUntil=0;chamber=true;message("Chamber ready. Adjust the dials, then fire.");update()}if(active&&level===15&&now/1000>=nextThunder){lightningUntil=now+150;thunder();nextThunder=now/1000+20+Math.random()*36}if(now-lastAmbient>250){$("windFact").textContent=windWord(now/1000);ambience(now);lastAmbient=now;
+ if(interacted&&active&&!muted&&level===16&&now>nextCricket){nextCricket=now+6000+Math.random()*12000;playClip("crickets",.96+Math.random()*.08)}
+ if(interacted&&active&&!muted&&course()[5]>.2&&now>nextRainTap){nextRainTap=now+1000+Math.random()*3500;playClip("raindrop",.95+Math.random()*.1)}
+ }if(now-lastDraw>=32){lastDraw=now;draw(now)}requestAnimationFrame(loop)}
+function selectOptions(){for(let i=0;i<courses.length;i++){const o=document.createElement("option");o.value=i;o.textContent=courses[i][0]+" — "+courses[i][1].toLocaleString("en-US")+" yd";$("levelSelect").append(o)}}
+function refreshSetup(){const n=Number($("levelSelect").value),c=courses[n],previous=Number($("rifleSelect").value||rifle);$("rifleSelect").replaceChildren();for(let i=0;i<(n>=11?3:2);i++){const o=document.createElement("option");o.value=i;o.textContent=rifles[i].name;$("rifleSelect").append(o)}$("rifleSelect").value=previous<(n>=11?3:2)?previous:1;$("courseSummary").textContent=c[2]+" · "+(n===0?"Unlimited practice shots":"5 shots · 50 points maximum")+(n===16?" · Night vision":"");riflePreview()}
+function openSetup(n=level){if($("results").open)$("results").close();if(projectile||boltUntil>performance.now()){message("Finish the current action before starting a new round.");return}viewBeforeSetup=view;$("setupError").hidden=true;$("levelSelect").value=n;refreshSetup();if(!$("setup").open)$("setup").showModal();$("cancelSetup").disabled=!active}
+$("setupBtn").onclick=()=>openSetup();
+$("levelSelect").onchange=refreshSetup;$("rifleSelect").onchange=riflePreview;$("previewSound").onclick=previewRifleSound;
+// Explicit click rather than form submission: works even in a sandbox that disallows forms.
+function beginSelectedRound(){
+ const n=Number($("levelSelect").value),r=Number($("rifleSelect").value),err=$("setupError");
+ err.hidden=true;
+ if(!Number.isInteger(n)||!courses[n]||!Number.isInteger(r)||!rifles[r]||(r===2&&n<11)){
+  err.textContent="Choose a valid course and rifle, then try again.";err.hidden=false;return;
+ }
+ try{startRound(n,r);$("setup").close();}
+ catch(e){err.textContent="The round could not start: "+(e.message||"browser error")+". Please try opening the downloaded file in Firefox.";err.hidden=false;console.error(e);}
+}
+$("startRoundBtn").addEventListener("click",beginSelectedRound);
+$("cancelSetup").onclick=()=>{$("setup").close();setView(viewBeforeSetup)};
+$("setup").addEventListener("cancel",e=>{if(!active)e.preventDefault()});
+$("inspectResult").onclick=()=>{$("results").close();setView("binos")};
+$("retryResult").onclick=()=>openSetup(level);$("nextResult").onclick=()=>openSetup(Math.min(16,level+1));
+["normal","binos","aim"].forEach(v=>$(v).onclick=()=>setView(v));$("zoomDown").onclick=()=>zoomChange(-1);$("zoomUp").onclick=()=>zoomChange(1);
+$("nv").onclick=()=>{nightVision=!nightVision;update()};$("fireBtn").onclick=fire;$("boltBtn").onclick=cycleBolt;$("resetPractice").onclick=resetPractice;$("showTrace").onchange=update;
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>setDial(b.dataset.d,(b.dataset.d==="az"?az:el)+Number(b.dataset.step)));
+$("azInput").oninput=e=>setDial("az",Number(e.target.value));$("elInput").oninput=e=>setDial("el",Number(e.target.value));
+$("sfxVolume").oninput=()=>{initAudio();setVolumes()};$("ambVolume").oninput=()=>{initAudio();setVolumes()};
+$("mute").onclick=()=>{muted=!muted;if(!muted)initAudio();$("mute").textContent=muted?"Sound: OFF":"Sound: ON";$("mute").setAttribute("aria-pressed",String(muted));setVolumes()};$("testSound").onclick=testSound;
+cv.addEventListener("wheel",e=>{if(view==="binos"){e.preventDefault();zoomChange(e.deltaY<0?1:-1)}},{passive:false});
+document.addEventListener("keydown",e=>{if($("setup").open||$("results").open||e.target.matches("select,textarea,input:not([type=range])")||(e.target.matches("input[type=range]")&&e.key!==" ")||e.altKey||e.ctrlKey||e.metaKey)return;let handled=true;switch(e.key){case "1":setView("normal");break;case "2":setView("binos");break;case "3":setView("aim");break;case "ArrowLeft":setDial("az",az-(e.shiftKey?1:.1));break;case "ArrowRight":setDial("az",az+(e.shiftKey?1:.1));break;case "ArrowUp":setDial("el",el+(e.shiftKey?1:.1));break;case "ArrowDown":setDial("el",el-(e.shiftKey?1:.1));break;case "+":case "=":zoomChange(1);break;case "-":zoomChange(-1);break;case "r":case "R":cycleBolt();break;case " ":if(e.target.id&&["testSound","mute","setupBtn","resetPractice","zoomDown","zoomUp","nv"].includes(e.target.id)){handled=false;break}fire();break;default:handled=false}if(handled)e.preventDefault()});
+selectOptions();update();openSetup(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
