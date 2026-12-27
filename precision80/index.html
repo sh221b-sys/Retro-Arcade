@@ -14,7 +14,7 @@
 <body><noscript><div style="padding:16px;background:#70332b;color:#fff;font:16px sans-serif">This game requires JavaScript. Download the HTML file and open it directly in Firefox or another browser.</div></noscript>
 <main class="page">
 <nav aria-label="Arcade navigation"><a class="arcade-home" href="../">← Back to arcade</a></nav>
-<header class="masthead"><div><div class="logo">PRECISION <span>80</span></div><div class="sub">FIELD COMPETITION · V1.2</div></div><div class="top-actions"><button id="mute" aria-pressed="false">Sound: ON</button><button id="setupBtn">New round</button></div></header>
+<header class="masthead"><div><div class="logo">PRECISION <span>80</span></div><div class="sub">FIELD COMPETITION · V1.4</div></div><div class="top-actions"><button id="mute" aria-pressed="false">Sound: ON</button><button id="setupBtn">New round</button></div></header>
 <div class="layout"><section>
 <div class="card">
 <div class="viewbar"><div class="group" aria-label="Viewing mode"><button id="normal" class="active">1 · Field</button><button id="binos">2 · Binoculars</button><button id="aim">3 · Aim</button></div><div class="range-name" id="rangeName">PRACTICE · 300 YD</div></div>
@@ -45,9 +45,9 @@ const $=id=>document.getElementById(id),cv=$("world"),ctx=cv.getContext("2d"),W=
 const courses=[
 ["Practice",300,"Clear","calm",0,0,0],["01 · Meadow",300,"Clear","calm",0,0,0],["02 · Open field",300,"Light wind","light",1,0,0],["03 · Rolling pasture",300,"Steady wind","steady",2,0,0],["04 · Hill country",300,"Variable wind","variable",3,0,0],["05 · Windy valley",300,"Gusting wind","gust",4,0,0],
 ["06 · High plains",1000,"Clear","calm",0,0,1],["07 · Dry grassland",1000,"Light wind","light",1,0,1],["08 · Mesa",1000,"Steady wind","steady",2,0,1],["09 · Foothills",1000,"Variable wind","variable",3,0,1],["10 · Exposed ridge",1000,"Gusting wind","gust",4,0,1],
-["11 · Mountain basin",2500,"Clear","calm",0,0,2],["12 · Alpine slope",2500,"Variable wind","variable",3,0,2],["13 · Rainfront",2500,"Light rain","light rain",3,.35,2],["14 · Fog and rain",2500,"Heavy rain & fog","rain",4,.75,2],["15 · Thunderstorm",2500,"Thunderstorm","storm",5,1,2],["16 · Midnight challenge",2500,"Moonlit night","night",1,0,3]
+["11 · Mountain basin",2500,"Clear","calm",0,0,2],["12 · Alpine slope",2500,"Variable wind","variable",3,0,2],["13 · Rainfront",2500,"Light rain","light rain",3,.35,2],["14 · Fog and rain",2500,"Heavy rain & fog","rain",4,.75,2],["15 · Thunderstorm",2500,"Thunderstorm","storm",5,1,2],["16 · Midnight challenge",2500,"Heavy fog · maximum gusts","night",5,0,3]
 ];
-const rifles=[{name:".223 bolt-action competition",short:".223 bolt",color:"#a27a47",speed:24.5,loss:.0024,voice:0,gameVariation:.17,stockLight:"#d9aa6d",stockDark:"#78522f",audioKey:"223",kick:5,recoilMs:180,boltMs:500,boltTravel:10,flashMs:78,flashSize:8,frontOffset:4,traits:"Light wood · sharp crack · light visual recoil"},{name:".308 bolt-action competition",short:".308 bolt",color:"#735340",speed:27.3,loss:.0019,voice:1,gameVariation:.14,stockLight:"#a5744b",stockDark:"#4c352a",audioKey:"308",kick:11,recoilMs:280,boltMs:620,boltTravel:15,flashMs:105,flashSize:12,frontOffset:0,traits:"Walnut stock · deeper report · moderate visual recoil"},{name:".50 bolt-action competition",short:".50 bolt",color:"#5b6865",speed:31,loss:.0016,voice:2,gameVariation:.12,stockLight:"#889795",stockDark:"#35464a",audioKey:"50",kick:20,recoilMs:430,boltMs:860,boltTravel:23,flashMs:145,flashSize:19,frontOffset:-8,traits:"Heavy dark chassis · booming report · strong visual recoil"}];
+const rifles=[{name:".223 bolt-action competition",short:".223 bolt",color:"#a27a47",speed:29.5,loss:.0024,windFactor:1.35,weatherSensitivity:.65,voice:0,gameVariation:.17,stockLight:"#d9aa6d",stockDark:"#78522f",audioKey:"223",kick:5,recoilMs:180,boltMs:500,boltTravel:10,flashMs:78,flashSize:8,frontOffset:4,traits:"Light wood · sharp crack · light recoil · wind-sensitive"},{name:".308 bolt-action competition",short:".308 bolt",color:"#735340",speed:27.3,loss:.0019,windFactor:1,weatherSensitivity:.40,voice:1,gameVariation:.14,stockLight:"#a5744b",stockDark:"#4c352a",audioKey:"308",kick:11,recoilMs:280,boltMs:620,boltTravel:15,flashMs:105,flashSize:12,frontOffset:0,traits:"Walnut stock · deeper report · moderate recoil and wind effect"},{name:".50 bolt-action competition",short:".50 bolt",color:"#5b6865",speed:28.5,loss:.0016,windFactor:.65,weatherSensitivity:.20,voice:2,gameVariation:.12,stockLight:"#889795",stockDark:"#35464a",audioKey:"50",kick:20,recoilMs:430,boltMs:860,boltTravel:23,flashMs:145,flashSize:19,frontOffset:-8,traits:"Heavy dark chassis · booming report · heavy recoil · wind-resistant"}];
 let level=0,rifle=1,view="normal",zoom=1,binocularZoom=12,nightVision=false,az=0,el=0,shots=[],score=0,active=false,chamber=true,projectile=null,boltUntil=0,done=false,lastPath=[],seed=1,terrainSeed=42,windSign=1,windPhase=0,roundStart=0,flashUntil=0,impactUntil=0,lightningUntil=0,nextThunder=0,boltStart=0,recoilStart=0,viewBeforeSetup="normal";
 function course(){return courses[level]}
 function rnd(n){let t=Math.sin(n*127.1+terrainSeed*311.7)*43758.5453;return t-Math.floor(t)}
@@ -65,13 +65,14 @@ function gameNoise(){return clamp((Math.random()+Math.random()+Math.random()+Mat
 function flightModel(a,e,now,liveShot=false){
  // Deliberately fictional game-space: course labels are separate from simulation distances;
  // dial settings, launcher parameters, wind forces and coordinates are game mechanics.
- const r=rifles[rifle],zGoal=virtualRange(),spread=liveShot?r.gameVariation:0;
- // Small, bounded variation in fictional game launch settings; no real rifle/load data.
+ const r=rifles[rifle],zGoal=virtualRange(),spread=liveShot?r.gameVariation*(1+course()[5]*r.weatherSensitivity):0;
+ // Abstract game balance: lighter/heavier options differ in wind response and
+ // rainy-course scatter. The numbers are not real ballistic coefficients or velocities.
  const theta=rad(a+(liveShot?gameNoise()*spread:0)),phi=rad(e+(liveShot?gameNoise()*spread:0)),speed=r.speed*(1+(liveShot?gameNoise()*.004:0)),dt=.008,g=4.7,wind=windAt(now),points=[];
  let x=0,y=0,z=0,vx=speed*Math.sin(theta)*Math.cos(phi),vy=speed*Math.sin(phi),vz=speed*Math.cos(theta)*Math.cos(phi),t=0;
  while(z<zGoal&&t<7&&vz>.01){
   const px=x,py=y,pz=z,pt=t;
-  const wx=wind*.95+(course()[4]>=3?Math.sin((now+t)*1.2+windPhase)*.2:0);
+  const wx=(wind*.95+(course()[4]>=3?Math.sin((now+t)*1.2+windPhase)*.2:0))*r.windFactor;
   const ux=vx-wx,uy=vy,uz=vz,mag=Math.hypot(ux,uy,uz);
   vx+=(-r.loss*mag*ux+wx*.12)*dt;vy+=(-g-r.loss*mag*uy)*dt;vz+=(-r.loss*mag*uz)*dt;
   x+=vx*dt;y+=vy*dt;z+=vz*dt;t+=dt;
@@ -279,7 +280,25 @@ function riflePreview(){
  }
  $("rifleTraits").textContent=r.traits;
 }
-function weatherFx(p,t){let rain=course()[5];if(rain>0){ctx.globalAlpha=rain*.27;fill(0,0,W,H,p.mist);ctx.globalAlpha=1;let count=Math.floor(80+rain*170);ctx.strokeStyle=rain>.5?"#b5ccd0":"#c5d3c8";ctx.globalAlpha=.18+rain*.2;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<count;i++){let x=(rnd(i+3300)*W+t*windAt(t)*30+W*100)%W,y=(rnd(i+3800)*H+t*(220+rain*220))%H;ctx.moveTo(x,y);ctx.lineTo(x-windAt(t)*1.4,y-6-rain*8)}ctx.stroke();ctx.globalAlpha=1;if(rain>.65){ctx.globalAlpha=.14;fill(0,102,W,82,p.mist);ctx.globalAlpha=1}}
+function nightFog(p,t){
+ const elapsed=Math.max(0,t-roundStart),density=(nightVision?.63:1)*(view==="binos"?.74:1);
+ // Layered pixel-art mist drifts across the valley. Keep the target and
+ // its impact marks readable through binoculars, especially with NV on.
+ ctx.save();
+ ctx.globalAlpha=.19*density;fill(0,92,W,77,p.mist);
+ ctx.globalAlpha=.10*density;fill(0,169,W,48,p.mist);
+ for(let i=0;i<22;i++){
+  const band=i%6,y=86+band*20+Math.floor(rnd(i+9450)*10),wide=130+rnd(i+9510)*175;
+  const travel=windSign*elapsed*(12+band*3)+Math.sin(elapsed*.6+band)*18;
+  const wrap=W+wide*2,raw=rnd(i+9600)*wrap+travel,x=((raw%wrap)+wrap)%wrap-wide;
+  const shade=(i%3===0?.16:.09)*density;
+  ctx.globalAlpha=shade;fill(x,y,wide,9+band*2,p.mist);
+  ctx.globalAlpha=shade*.72;fill(x+13,y-5,Math.max(35,wide-45),5,p.mist);
+  ctx.globalAlpha=shade*.6;fill(x+26,y+9+band*2,Math.max(35,wide-68),5,p.mist);
+ }
+ ctx.restore();
+}
+function weatherFx(p,t){if(level===16)nightFog(p,t);let rain=course()[5];if(rain>0){ctx.globalAlpha=rain*.27;fill(0,0,W,H,p.mist);ctx.globalAlpha=1;let count=Math.floor(80+rain*170);ctx.strokeStyle=rain>.5?"#b5ccd0":"#c5d3c8";ctx.globalAlpha=.18+rain*.2;ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<count;i++){let x=(rnd(i+3300)*W+t*windAt(t)*30+W*100)%W,y=(rnd(i+3800)*H+t*(220+rain*220))%H;ctx.moveTo(x,y);ctx.lineTo(x-windAt(t)*1.4,y-6-rain*8)}ctx.stroke();ctx.globalAlpha=1;if(rain>.65){ctx.globalAlpha=.14;fill(0,102,W,82,p.mist);ctx.globalAlpha=1}}
  if(lightningUntil>performance.now()){ctx.globalAlpha=.28;fill(0,0,W,H,"#edf6de");ctx.globalAlpha=1;line([[508,0],[489,29],[504,29],[474,73],[491,46],[478,46]],"#eef8d8",2)}
 }
 const binocularMask=document.createElement("canvas");binocularMask.width=W;binocularMask.height=H;
